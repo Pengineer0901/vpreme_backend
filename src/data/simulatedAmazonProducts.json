@@ -1,0 +1,788 @@
+[
+ {
+    "id": "sim-001",
+    "asin": "B08XAMPLE01",
+    "title": "Wireless Bluetooth Headphones - Premium Sound Quality",
+    "price": 74.99,       
+    "originalPrice": 129.99,
+    "currency": "USD",
+    "rating": 4.5,
+    "reviewCount": 2847,
+    "image": "https://images.pexels.com/photos/3394650/pexels-photo-3394650.jpeg",
+    "category": "Electronics",
+    "inStock": true,
+    "prime": true,
+    "description": "High-quality wireless headphones with active noise cancellation and 30-hour battery life.",
+    "brand": "SoundMax",
+    "features": [
+      "Active Noise Cancellation",
+      "30-Hour Battery Life",
+      "Bluetooth 5.0",
+      "Foldable Design"
+    ],
+    "priceHistory": [
+      { "date": "2025-12-06T06:00:00Z", "price": 79.99 },
+      { "date": "2025-12-06T06:01:00Z", "price": 78.99 },
+      { "date": "2025-12-06T06:02:00Z", "price": 80.50 },
+      { "date": "2025-12-06T06:03:00Z", "price": 75.00 },
+      { "date": "2025-12-06T06:04:00Z", "price": 82.00 },
+      { "date": "2025-12-06T06:05:00Z", "price": 72.50 },
+      { "date": "2025-12-06T06:06:00Z", "price": 74.99 }  
+    ],
+    "marketplace": "US",
+    "simulated": true
+  },
+  {
+    "id": "sim-002",
+    "asin": "B08XAMPLE02",
+    "title": "Smart Watch Fitness Tracker with Heart Rate Monitor",
+    "price": 49.99,          
+    "originalPrice": 89.99,
+    "currency": "USD",
+    "rating": 4.3,
+    "reviewCount": 1523,
+    "image": "https://images.pexels.com/photos/437037/pexels-photo-437037.jpeg",
+    "category": "Electronics",
+    "inStock": true,
+    "prime": true,
+    "description": "Advanced fitness tracker with heart rate monitoring, sleep tracking, and waterproof design.",
+    "brand": "FitTrack",
+    "features": [
+      "Heart Rate Monitor",
+      "Sleep Tracking",
+      "Waterproof IP68",
+      "7-Day Battery"
+    ],
+    "priceHistory": [
+      { "date": "2025-12-06T07:00:00Z", "price": 59.99 },
+      { "date": "2025-12-06T07:10:00Z", "price": 57.99 },
+      { "date": "2025-12-06T07:20:00Z", "price": 55.99 },
+      { "date": "2025-12-06T07:30:00Z", "price": 52.99 },
+      { "date": "2025-12-06T07:40:00Z", "price": 50.50 },
+      { "date": "2025-12-06T07:50:00Z", "price": 48.99 },
+      { "date": "2025-12-06T08:00:00Z", "price": 49.99 }  
+    ],
+    "marketplace": "US",
+    "simulated": true
+  },
+  {
+    "id": "sim-003",
+    "asin": "B08XAMPLE03",
+    "title": "Portable Bluetooth Speaker - 360° Sound",
+    "price": 29.99,         
+    "originalPrice": 59.99,
+    "currency": "USD",
+    "rating": 4.7,
+    "reviewCount": 3201,
+    "image": "https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg",
+    "category": "Electronics",
+    "inStock": true,
+    "prime": true,
+    "description": "Compact portable speaker with powerful 360-degree sound and 12-hour battery life.",
+    "brand": "SoundWave",
+    "features": [
+      "360° Surround Sound",
+      "12-Hour Battery",
+      "Waterproof",
+      "Compact Design"
+    ],
+    "priceHistory": [
+      { "date": "2025-12-06T07:00:00Z", "price": 39.99 },
+      { "date": "2025-12-06T07:10:00Z", "price": 38.49 },
+      { "date": "2025-12-06T07:20:00Z", "price": 36.99 },
+      { "date": "2025-12-06T07:30:00Z", "price": 34.99 },
+      { "date": "2025-12-06T07:40:00Z", "price": 36.49 },
+      { "date": "2025-12-06T07:50:00Z", "price": 33.99 },
+      { "date": "2025-12-06T08:00:00Z", "price": 29.99 } 
+    ],
+    "marketplace": "US",
+    "simulated": true
+  },
+  {
+    "id": "sim-004",
+    "asin": "B08XAMPLE04",
+    "title": "USB-C Fast Charging Cable 6ft - 3 Pack",
+    "price": 14.99,        
+    "originalPrice": 29.99,
+    "currency": "USD",
+    "rating": 4.6,
+    "reviewCount": 5432,
+    "image": "https://images.pexels.com/photos/4158/apple-iphone-smartphone-desk.jpg",
+    "category": "Electronics",
+    "inStock": true,
+    "prime": true,
+    "description": "Durable braided USB-C cables with fast charging support. 3-pack bundle.",
+    "brand": "CableConnect",
+    "features": [
+      "Fast Charging",
+      "Braided Design",
+      "6ft Length",
+      "3-Pack Bundle"
+    ],
+    "priceHistory": [
+      { "date": "2025-12-06T07:00:00Z", "price": 19.99 },
+      { "date": "2025-12-06T07:10:00Z", "price": 18.49 },
+      { "date": "2025-12-06T07:20:00Z", "price": 17.99 },
+      { "date": "2025-12-06T07:30:00Z", "price": 15.99 },
+      { "date": "2025-12-06T07:40:00Z", "price": 16.99 },
+      { "date": "2025-12-06T07:50:00Z", "price": 15.49 },
+      { "date": "2025-12-06T08:00:00Z", "price": 14.99 } 
+    ],
+    "marketplace": "US",
+    "simulated": true
+  },
+  {
+    "id": "sim-005",
+    "asin": "B08XAMPLE05",
+    "title": "LED Desk Lamp with Wireless Charging Pad",
+    "price": 34.99,         
+    "originalPrice": 69.99,
+    "currency": "USD",
+    "rating": 4.4,
+    "reviewCount": 876,
+    "image": "https://images.pexels.com/photos/1488472/pexels-photo-1488472.jpeg",
+    "category": "Home & Office",
+    "inStock": true,
+    "prime": true,
+    "description": "Modern LED desk lamp with built-in wireless charging pad and adjustable brightness.",
+    "brand": "LightPro",
+    "features": [
+      "Wireless Charging",
+      "Adjustable Brightness",
+      "USB Port",
+      "Eye-Care Technology"
+    ],
+    "priceHistory": [
+      { "date": "2025-12-06T07:00:00Z", "price": 44.99 },
+      { "date": "2025-12-06T07:10:00Z", "price": 42.99 },
+      { "date": "2025-12-06T07:20:00Z", "price": 41.49 },
+      { "date": "2025-12-06T07:30:00Z", "price": 39.99 },
+      { "date": "2025-12-06T07:40:00Z", "price": 41.99 },
+      { "date": "2025-12-06T07:50:00Z", "price": 38.99 },
+      { "date": "2025-12-06T08:00:00Z", "price": 34.99 }  
+    ],
+    "marketplace": "US",
+    "simulated": true
+  },
+  {
+    "id": "sim-006",
+    "asin": "B08XAMPLE06",
+    "title": "Mechanical Gaming Keyboard RGB Backlit",
+    "price": 69.99,         
+    "originalPrice": 119.99,
+    "currency": "USD",
+    "rating": 4.8,
+    "reviewCount": 2156,
+    "image": "https://images.pexels.com/photos/2115257/pexels-photo-2115257.jpeg",
+    "category": "Electronics",
+    "inStock": true,
+    "prime": true,
+    "description": "Professional gaming keyboard with mechanical switches and customizable RGB lighting.",
+    "brand": "GameMaster",
+    "features": [
+      "Mechanical Switches",
+      "RGB Backlit",
+      "Anti-Ghosting",
+      "Aluminum Frame"
+    ],
+    "priceHistory": [
+      { "date": "2025-12-06T07:00:00Z", "price": 79.99 },
+      { "date": "2025-12-06T07:10:00Z", "price": 74.99 },
+      { "date": "2025-12-06T07:20:00Z", "price": 72.49 },
+      { "date": "2025-12-06T07:30:00Z", "price": 69.99 },
+      { "date": "2025-12-06T07:40:00Z", "price": 71.99 },
+      { "date": "2025-12-06T07:50:00Z", "price": 68.49 },
+      { "date": "2025-12-06T08:00:00Z", "price": 69.99 }  
+    ],
+    "marketplace": "US",
+    "simulated": true
+  },
+  {
+    "id": "sim-007",
+    "asin": "B08XAMPLE07",
+    "title": "Wireless Gaming Mouse - 16000 DPI",
+    "price": 44.99,
+    "originalPrice": 79.99,
+    "currency": "USD",
+    "rating": 4.5,
+    "reviewCount": 1789,
+    "image": "https://images.pexels.com/photos/2115256/pexels-photo-2115256.jpeg",
+    "category": "Electronics",
+    "inStock": true,
+    "prime": true,
+    "description": "High-precision wireless gaming mouse with adjustable DPI and programmable buttons.",
+    "brand": "GameMaster",
+    "features": [
+      "16000 DPI",
+      "7 Programmable Buttons",
+      "Wireless 2.4GHz",
+      "RGB Lighting"
+    ],
+    "priceHistory": [
+      {
+        "date": "2025-11-15",
+        "price": 54.99
+      },
+      {
+        "date": "2025-11-20",
+        "price": 49.99
+      },
+      {
+        "date": "2025-11-25",
+        "price": 47.99
+      },
+      {
+        "date": "2025-12-01",
+        "price": 44.99
+      }
+    ],
+    "marketplace": "US",
+    "simulated": true
+  },
+  {
+    "id": "sim-008",
+    "asin": "B08XAMPLE08",
+    "title": "4K Webcam with Ring Light for Streaming",
+    "price": 89.99,
+    "originalPrice": 149.99,
+    "currency": "USD",
+    "rating": 4.6,
+    "reviewCount": 1034,
+    "image": "https://images.pexels.com/photos/274937/pexels-photo-274937.jpeg",
+    "category": "Electronics",
+    "inStock": true,
+    "prime": true,
+    "description": "Professional 4K webcam with built-in ring light for streaming and video calls.",
+    "brand": "StreamPro",
+    "features": [
+      "4K Resolution",
+      "Built-in Ring Light",
+      "Auto Focus",
+      "USB Plug & Play"
+    ],
+    "priceHistory": [
+      {
+        "date": "2025-11-15",
+        "price": 99.99
+      },
+      {
+        "date": "2025-11-20",
+        "price": 94.99
+      },
+      {
+        "date": "2025-11-25",
+        "price": 92.99
+      },
+      {
+        "date": "2025-12-01",
+        "price": 89.99
+      }
+    ],
+    "marketplace": "US",
+    "simulated": true
+  },
+  {
+    "id": "sim-009",
+    "asin": "B08XAMPLE09",
+    "title": "Ergonomic Office Chair with Lumbar Support",
+    "price": 199.99,
+    "originalPrice": 349.99,
+    "currency": "USD",
+    "rating": 4.7,
+    "reviewCount": 3421,
+    "image": "https://images.pexels.com/photos/1957477/pexels-photo-1957477.jpeg",
+    "category": "Home & Office",
+    "inStock": true,
+    "prime": false,
+    "description": "Premium ergonomic office chair with adjustable lumbar support and breathable mesh.",
+    "brand": "ComfortSeating",
+    "features": [
+      "Lumbar Support",
+      "Breathable Mesh",
+      "Adjustable Arms",
+      "Weight Capacity 300lbs"
+    ],
+    "priceHistory": [
+      {
+        "date": "2025-11-15",
+        "price": 229.99
+      },
+      {
+        "date": "2025-11-20",
+        "price": 214.99
+      },
+      {
+        "date": "2025-11-25",
+        "price": 209.99
+      },
+      {
+        "date": "2025-12-01",
+        "price": 199.99
+      }
+    ],
+    "marketplace": "US",
+    "simulated": true
+  },
+  {
+    "id": "sim-010",
+    "asin": "B08XAMPLE10",
+    "title": "Portable Power Bank 20000mAh Fast Charging",
+    "price": 29.99,
+    "originalPrice": 49.99,
+    "currency": "USD",
+    "rating": 4.5,
+    "reviewCount": 6789,
+    "image": "https://images.pexels.com/photos/3394650/pexels-photo-3394650.jpeg",
+    "category": "Electronics",
+    "inStock": true,
+    "prime": true,
+    "description": "High-capacity portable charger with fast charging for smartphones and tablets.",
+    "brand": "PowerMax",
+    "features": [
+      "20000mAh Capacity",
+      "Fast Charging",
+      "Dual USB Ports",
+      "LED Display"
+    ],
+    "priceHistory": [
+      {
+        "date": "2025-11-15",
+        "price": 34.99
+      },
+      {
+        "date": "2025-11-20",
+        "price": 32.99
+      },
+      {
+        "date": "2025-11-25",
+        "price": 31.99
+      },
+      {
+        "date": "2025-12-01",
+        "price": 29.99
+      }
+    ],
+    "marketplace": "US",
+    "simulated": true
+  },
+  {
+    "id": "sim-011",
+    "asin": "B08XAMPLE11",
+    "title": "Laptop Stand Adjustable Aluminum - Ergonomic Design",
+    "price": 24.99,
+    "originalPrice": 39.99,
+    "currency": "USD",
+    "rating": 4.6,
+    "reviewCount": 2341,
+    "image": "https://images.pexels.com/photos/3584994/pexels-photo-3584994.jpeg",
+    "category": "Home & Office",
+    "inStock": true,
+    "prime": true,
+    "description": "Adjustable aluminum laptop stand with multiple viewing angles and ventilation.",
+    "brand": "DeskTech",
+    "features": [
+      "Adjustable Height",
+      "Aluminum Build",
+      "Heat Dissipation",
+      "Foldable Design"
+    ],
+    "priceHistory": [
+      {
+        "date": "2025-11-15",
+        "price": 29.99
+      },
+      {
+        "date": "2025-11-20",
+        "price": 27.99
+      },
+      {
+        "date": "2025-11-25",
+        "price": 26.99
+      },
+      {
+        "date": "2025-12-01",
+        "price": 24.99
+      }
+    ],
+    "marketplace": "US",
+    "simulated": true
+  },
+  {
+    "id": "sim-012",
+    "asin": "B08XAMPLE12",
+    "title": "Wireless Earbuds - Noise Cancelling with Charging Case",
+    "price": 59.99,
+    "originalPrice": 99.99,
+    "currency": "USD",
+    "rating": 4.4,
+    "reviewCount": 4567,
+    "image": "https://images.pexels.com/photos/3825517/pexels-photo-3825517.jpeg",
+    "category": "Electronics",
+    "inStock": true,
+    "prime": true,
+    "description": "True wireless earbuds with active noise cancellation and 24-hour battery life.",
+    "brand": "SoundMax",
+    "features": [
+      "Active Noise Cancellation",
+      "24-Hour Battery",
+      "Touch Controls",
+      "IPX7 Waterproof"
+    ],
+    "priceHistory": [
+      {
+        "date": "2025-11-15",
+        "price": 69.99
+      },
+      {
+        "date": "2025-11-20",
+        "price": 64.99
+      },
+      {
+        "date": "2025-11-25",
+        "price": 62.99
+      },
+      {
+        "date": "2025-12-01",
+        "price": 59.99
+      }
+    ],
+    "marketplace": "US",
+    "simulated": true
+  },
+  {
+    "id": "sim-013",
+    "asin": "B08XAMPLE13",
+    "title": "Phone Tripod Stand with Remote Control - 60 Inch",
+    "price": 19.99,
+    "originalPrice": 34.99,
+    "currency": "USD",
+    "rating": 4.5,
+    "reviewCount": 1876,
+    "image": "https://images.pexels.com/photos/3825517/pexels-photo-3825517.jpeg",
+    "category": "Electronics",
+    "inStock": true,
+    "prime": true,
+    "description": "Extendable tripod stand with Bluetooth remote for smartphones and cameras.",
+    "brand": "TripodPro",
+    "features": [
+      "60-Inch Height",
+      "Bluetooth Remote",
+      "360° Rotation",
+      "Universal Mount"
+    ],
+    "priceHistory": [
+      {
+        "date": "2025-11-15",
+        "price": 24.99
+      },
+      {
+        "date": "2025-11-20",
+        "price": 22.99
+      },
+      {
+        "date": "2025-11-25",
+        "price": 21.99
+      },
+      {
+        "date": "2025-12-01",
+        "price": 19.99
+      }
+    ],
+    "marketplace": "US",
+    "simulated": true
+  },
+  {
+    "id": "sim-014",
+    "asin": "B08XAMPLE14",
+    "title": "Monitor Desk Mount Dual Arm - Adjustable Stand",
+    "price": 49.99,
+    "originalPrice": 89.99,
+    "currency": "USD",
+    "rating": 4.7,
+    "reviewCount": 2987,
+    "image": "https://images.pexels.com/photos/1181316/pexels-photo-1181316.jpeg",
+    "category": "Home & Office",
+    "inStock": true,
+    "prime": true,
+    "description": "Dual monitor mount with adjustable arms for screens up to 32 inches.",
+    "brand": "DeskTech",
+    "features": [
+      "Dual Monitor Support",
+      "Adjustable Arms",
+      "Up to 32-inch",
+      "Cable Management"
+    ],
+    "priceHistory": [
+      {
+        "date": "2025-11-15",
+        "price": 59.99
+      },
+      {
+        "date": "2025-11-20",
+        "price": 54.99
+      },
+      {
+        "date": "2025-11-25",
+        "price": 52.99
+      },
+      {
+        "date": "2025-12-01",
+        "price": 49.99
+      }
+    ],
+    "marketplace": "US",
+    "simulated": true
+  },
+  {
+    "id": "sim-015",
+    "asin": "B08XAMPLE15",
+    "title": "Electric Standing Desk Converter - Height Adjustable",
+    "price": 299.99,
+    "originalPrice": 449.99,
+    "currency": "USD",
+    "rating": 4.8,
+    "reviewCount": 1234,
+    "image": "https://images.pexels.com/photos/1181316/pexels-photo-1181316.jpeg",
+    "category": "Home & Office",
+    "inStock": true,
+    "prime": false,
+    "description": "Electric height-adjustable standing desk converter with memory presets.",
+    "brand": "DeskTech",
+    "features": [
+      "Electric Adjustment",
+      "Memory Presets",
+      "48-inch Width",
+      "Anti-Collision"
+    ],
+    "priceHistory": [
+      {
+        "date": "2025-11-15",
+        "price": 329.99
+      },
+      {
+        "date": "2025-11-20",
+        "price": 314.99
+      },
+      {
+        "date": "2025-11-25",
+        "price": 309.99
+      },
+      {
+        "date": "2025-12-01",
+        "price": 299.99
+      }
+    ],
+    "marketplace": "US",
+    "simulated": true
+  },
+  {
+    "id": "sim-016",
+    "asin": "B08XAMPLE16",
+    "title": "USB Microphone for Podcasting and Streaming",
+    "price": 79.99,
+    "originalPrice": 129.99,
+    "currency": "USD",
+    "rating": 4.6,
+    "reviewCount": 3456,
+    "image": "https://images.pexels.com/photos/4487365/pexels-photo-4487365.jpeg",
+    "category": "Electronics",
+    "inStock": true,
+    "prime": true,
+    "description": "Professional USB condenser microphone with pop filter and shock mount.",
+    "brand": "StreamPro",
+    "features": [
+      "USB Plug & Play",
+      "Pop Filter Included",
+      "Shock Mount",
+      "Mute Button"
+    ],
+    "priceHistory": [
+      {
+        "date": "2025-11-15",
+        "price": 89.99
+      },
+      {
+        "date": "2025-11-20",
+        "price": 84.99
+      },
+      {
+        "date": "2025-11-25",
+        "price": 82.99
+      },
+      {
+        "date": "2025-12-01",
+        "price": 79.99
+      }
+    ],
+    "marketplace": "US",
+    "simulated": true
+  },
+  {
+    "id": "sim-017",
+    "asin": "B08XAMPLE17",
+    "title": "Smart LED Light Bulbs - Color Changing WiFi (4 Pack)",
+    "price": 34.99,
+    "originalPrice": 59.99,
+    "currency": "USD",
+    "rating": 4.4,
+    "reviewCount": 5678,
+    "image": "https://images.pexels.com/photos/1112598/pexels-photo-1112598.jpeg",
+    "category": "Home & Office",
+    "inStock": true,
+    "prime": true,
+    "description": "Smart WiFi LED bulbs with color changing and voice control support.",
+    "brand": "SmartHome",
+    "features": [
+      "WiFi Enabled",
+      "Voice Control",
+      "16 Million Colors",
+      "4-Pack Bundle"
+    ],
+    "priceHistory": [
+      {
+        "date": "2025-11-15",
+        "price": 39.99
+      },
+      {
+        "date": "2025-11-20",
+        "price": 37.99
+      },
+      {
+        "date": "2025-11-25",
+        "price": 36.99
+      },
+      {
+        "date": "2025-12-01",
+        "price": 34.99
+      }
+    ],
+    "marketplace": "US",
+    "simulated": true
+  },
+  {
+    "id": "sim-018",
+    "asin": "B08XAMPLE18",
+    "title": "Portable SSD 1TB - External Solid State Drive",
+    "price": 89.99,
+    "originalPrice": 149.99,
+    "currency": "USD",
+    "rating": 4.8,
+    "reviewCount": 4321,
+    "image": "https://images.pexels.com/photos/3584994/pexels-photo-3584994.jpeg",
+    "category": "Electronics",
+    "inStock": true,
+    "prime": true,
+    "description": "Ultra-fast portable SSD with 1TB storage and USB-C connectivity.",
+    "brand": "DataStore",
+    "features": [
+      "1TB Storage",
+      "Up to 1050MB/s",
+      "USB-C 3.2",
+      "Shock Resistant"
+    ],
+    "priceHistory": [
+      {
+        "date": "2025-11-15",
+        "price": 99.99
+      },
+      {
+        "date": "2025-11-20",
+        "price": 94.99
+      },
+      {
+        "date": "2025-11-25",
+        "price": 92.99
+      },
+      {
+        "date": "2025-12-01",
+        "price": 89.99
+      }
+    ],
+    "marketplace": "US",
+    "simulated": true
+  },
+  {
+    "id": "sim-019",
+    "asin": "B08XAMPLE19",
+    "title": "Graphics Drawing Tablet with Pen - 10x6 Inch",
+    "price": 69.99,
+    "originalPrice": 119.99,
+    "currency": "USD",
+    "rating": 4.5,
+    "reviewCount": 2345,
+    "image": "https://images.pexels.com/photos/265132/pexels-photo-265132.jpeg",
+    "category": "Electronics",
+    "inStock": true,
+    "prime": true,
+    "description": "Digital drawing tablet with battery-free pen and 8192 pressure levels.",
+    "brand": "ArtPro",
+    "features": [
+      "10x6 Inch Active Area",
+      "8192 Pressure Levels",
+      "Battery-Free Pen",
+      "8 Express Keys"
+    ],
+    "priceHistory": [
+      {
+        "date": "2025-11-15",
+        "price": 79.99
+      },
+      {
+        "date": "2025-11-20",
+        "price": 74.99
+      },
+      {
+        "date": "2025-11-25",
+        "price": 72.99
+      },
+      {
+        "date": "2025-12-01",
+        "price": 69.99
+      }
+    ],
+    "marketplace": "US",
+    "simulated": true
+  },
+  {
+    "id": "sim-020",
+    "asin": "B08XAMPLE20",
+    "title": "Robot Vacuum Cleaner with Mopping - Smart Mapping",
+    "price": 249.99,
+    "originalPrice": 399.99,
+    "currency": "USD",
+    "rating": 4.7,
+    "reviewCount": 8765,
+    "image": "https://images.pexels.com/photos/4792484/pexels-photo-4792484.jpeg",
+    "category": "Home & Office",
+    "inStock": true,
+    "prime": false,
+    "description": "Smart robot vacuum with mopping function and app control with mapping.",
+    "brand": "CleanBot",
+    "features": [
+      "Smart Mapping",
+      "Vacuum & Mop",
+      "App Control",
+      "2-Hour Runtime"
+    ],
+    "priceHistory": [
+      {
+        "date": "2025-11-15",
+        "price": 279.99
+      },
+      {
+        "date": "2025-11-20",
+        "price": 264.99
+      },
+      {
+        "date": "2025-11-25",
+        "price": 259.99
+      },
+      {
+        "date": "2025-12-01",
+        "price": 249.99
+      }
+    ],
+    "marketplace": "US",
+    "simulated": true
+  }
+]

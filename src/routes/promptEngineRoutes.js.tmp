@@ -1,0 +1,460 @@
+
+
+router.get("/plugins/:id/export", protect, async (req, res) => {
+  try {
+    const plugin = await Plugin.findOne({
+      _id: req.params.id,
+      userId: req.userId
+    });
+
+    if (!plugin) {
+      return res.status(404).json({
+        success: false,
+        message: "Plugin not found"
+      });
+    }
+
+    const boltExport = exportPluginToBolt(plugin);
+
+    res.setHeader("Content-Type", "application/json");
+    res.setHeader("Content-Disposition", `attachment; filename="${plugin.name.replace(/\s+/g, "-")}-bolt-export.json"`);
+
+    res.json({
+      success: true,
+      data: boltExport
+    });
+  } catch (error) {
+    console.error("Export plugin error:", error);
+    res.status(500).json({
+      success: false,
+      message: "Failed to export plugin"
+    });
+  }
+});
+
+import express from 'express';
+import { protect } from '../middleware/auth.js';
+import Plugin from '../models/Plugin.js';
+import PromptHistory from '../models/PromptHistory.js';
+import PluginVersion from '../models/PluginVersion.js';
+import { exportPluginToBolt } from '../utils/boltExporter.js';
+
+const router = express.Router();
+
+const interpretPrompt = (prompt) => {
+  const lowerPrompt = prompt.toLowerCase();
+
+  if (lowerPrompt.includes('create') || lowerPrompt.includes('build') || lowerPrompt.includes('make')) {
+    if (lowerPrompt.includes('list') || lowerPrompt.includes('table')) {
+      return { intent: 'create_interface', type: 'list' };
+    }
+    if (lowerPrompt.includes('card') || lowerPrompt.includes('grid')) {
+      return { intent: 'create_interface', type: 'card' };
+    }
+    if (lowerPrompt.includes('form') || lowerPrompt.includes('input')) {
+      return { intent: 'create_interface', type: 'form' };
+    }
+    if (lowerPrompt.includes('chat') || lowerPrompt.includes('conversation')) {
+      return { intent: 'create_chat', type: 'chat' };
+    }
+    if (lowerPrompt.includes('transform') || lowerPrompt.includes('process')) {
+      return { intent: 'create_logic', type: 'transform' };
+    }
+    return { intent: 'create_interface', type: 'card' };
+  }
+
+  if (lowerPrompt.includes('preview') || lowerPrompt.includes('show')) {
+    return { intent: 'preview_plugin', type: null };
+  }
+
+  if (lowerPrompt.includes('publish') || lowerPrompt.includes('activate')) {
+    return { intent: 'publish_plugin', type: null };
+  }
+
+  if (lowerPrompt.includes('undo') || lowerPrompt.includes('revert') || lowerPrompt.includes('rollback')) {
+    return { intent: 'undo', type: null };
+  }
+
+  if (lowerPrompt.includes('change name') || lowerPrompt.includes('rename')) {
+    return { intent: 'rename_system', type: null };
+  }
+
+  return { intent: 'general_query', type: null };
+};
+
+const generatePluginFromIntent = (intent, type, prompt) => {
+  const timestamp = Date.now();
+  const pluginName = `${type}_${timestamp}`;
+
+  const uiLayouts = {
+    list: {
+      type: 'list',
+      config: {
+        itemLayout: 'vertical',
+        showHeader: true,
+        pagination: true
+      }
+    },
+    card: {
+      type: 'card',
+      config: {
+        columns: 3,
+        gap: 16,
+        responsive: true
+      }
+    },
+    form: {
+      type: 'form',
+      config: {
+        layout: 'vertical',
+        validation: true,
+        submitButton: true
+      }
+    },
+    chat: {
+      type: 'chat',
+      config: {
+        showTimestamp: true,
+        showAvatar: true,
+        enableInput: true
+      }
+    }
+  };
+
+  return {
+    name: pluginName,
+    description: `Generated from: ${prompt}`,
+    type: intent === 'create_logic' ? 'logic' : intent === 'create_chat' ? 'chat' : 'interface',
+    ui: {
+      layout: uiLayouts[type] || uiLayouts.card,
+      components: []
+    },
+    logic: {
+      blocks: [],
+      flow: {}
+    },
+    schema: {},
+    settings: {},
+    metadata: {
+      prompt,
+      intent
+    }
+  };
+};
+
+router.post('/execute', protect, async (req, res) => {
+  try {
+    const { prompt, sessionId = 'default' } = req.body;
+
+    if (!prompt) {
+      return res.status(400).json({
+        success: false,
+        message: 'Prompt is required'
+      });
+    }
+
+    const { intent, type } = interpretPrompt(prompt);
+
+    let responseMessage = 'I understand your request.';
+    let pluginData = null;
+
+    if (intent === 'create_interface' || intent === 'create_logic' || intent === 'create_chat') {
+      const pluginConfig = generatePluginFromIntent(intent, type, prompt);
+
+      const plugin = await Plugin.create({
+        ...pluginConfig,
+        userId: req.userId,
+        status: 'draft',
+        version: 1
+      });
+
+      await PluginVersion.create({
+        pluginId: plugin._id,
+        version: 1,
+        snapshot: plugin.toObject(),
+        changeDescription: 'Initial creation',
+        createdBy: req.userId
+      });
+
+      pluginData = plugin;
+      responseMessage = `I've created a ${type} ${plugin.type} plugin for you. It's currently in draft status. You can preview it or make changes before publishing.`;
+    } else if (intent === 'preview_plugin') {
+      responseMessage = 'To preview a plugin, please select it from the plugins panel on the right.';
+    } else if (intent === 'publish_plugin') {
+      responseMessage = 'To publish a plugin, please select a draft plugin and click the preview button, then confirm publication.';
+    } else if (intent === 'undo') {
+      responseMessage = 'To undo changes, please select a plugin and I can restore a previous version.';
+    } else if (intent === 'rename_system') {
+      responseMessage = 'System renaming is available. What would you like to rename VPREME to?';
+    } else {
+      responseMessage = 'I can help you create interfaces, logic plugins, or chat components. Try saying "Create a product list" or "Build a form interface".';
+    }
+
+    await PromptHistory.create({
+      userId: req.userId,
+      sessionId,
+      prompt,
+      intent,
+      response: responseMessage,
+      pluginId: pluginData?._id,
+      actionsTaken: [{
+        action: intent,
+        result: pluginData ? 'plugin_created' : 'no_action',
+        timestamp: new Date()
+      }]
+    });
+
+    res.json({
+      success: true,
+      message: responseMessage,
+      intent,
+      plugin: pluginData ? {
+        id: pluginData._id,
+        name: pluginData.name,
+        description: pluginData.description,
+        type: pluginData.type,
+        status: pluginData.status,
+        version: pluginData.version,
+        createdAt: pluginData.createdAt,
+        updatedAt: pluginData.updatedAt
+      } : null
+    });
+  } catch (error) {
+    console.error('Prompt execution error:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Failed to execute prompt',
+      error: error.message
+    });
+  }
+});
+
+router.get('/plugins', protect, async (req, res) => {
+  try {
+    const { status, type } = req.query;
+
+    const query = { userId: req.userId };
+    if (status) query.status = status;
+    if (type) query.type = type;
+
+    const plugins = await Plugin.find(query).sort({ updatedAt: -1 });
+
+    res.json({
+      success: true,
+      data: { plugins }
+    });
+  } catch (error) {
+    console.error('Get plugins error:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Failed to fetch plugins'
+    });
+  }
+});
+
+router.get('/plugins/:id', protect, async (req, res) => {
+  try {
+    const plugin = await Plugin.findOne({
+      _id: req.params.id,
+      userId: req.userId
+    });
+
+    if (!plugin) {
+      return res.status(404).json({
+        success: false,
+        message: 'Plugin not found'
+      });
+    }
+
+    res.json({
+      success: true,
+      data: { plugin }
+    });
+  } catch (error) {
+    console.error('Get plugin error:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Failed to fetch plugin'
+    });
+  }
+});
+
+router.put('/plugins/:id', protect, async (req, res) => {
+  try {
+    const plugin = await Plugin.findOne({
+      _id: req.params.id,
+      userId: req.userId
+    });
+
+    if (!plugin) {
+      return res.status(404).json({
+        success: false,
+        message: 'Plugin not found'
+      });
+    }
+
+    const updates = req.body;
+    Object.assign(plugin, updates);
+    plugin.version += 1;
+    await plugin.save();
+
+    await PluginVersion.create({
+      pluginId: plugin._id,
+      version: plugin.version,
+      snapshot: plugin.toObject(),
+      changeDescription: 'Updated via API',
+      createdBy: req.userId
+    });
+
+    res.json({
+      success: true,
+      message: 'Plugin updated',
+      data: { plugin }
+    });
+  } catch (error) {
+    console.error('Update plugin error:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Failed to update plugin'
+    });
+  }
+});
+
+router.post('/plugins/:id/publish', protect, async (req, res) => {
+  try {
+    const plugin = await Plugin.findOne({
+      _id: req.params.id,
+      userId: req.userId
+    });
+
+    if (!plugin) {
+      return res.status(404).json({
+        success: false,
+        message: 'Plugin not found'
+      });
+    }
+
+    plugin.status = 'active';
+    await plugin.save();
+
+    res.json({
+      success: true,
+      message: 'Plugin published successfully',
+      data: { plugin }
+    });
+  } catch (error) {
+    console.error('Publish plugin error:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Failed to publish plugin'
+    });
+  }
+});
+
+router.post('/plugins/:id/revert/:version', protect, async (req, res) => {
+  try {
+    const version = await PluginVersion.findOne({
+      pluginId: req.params.id,
+      version: req.params.version,
+      createdBy: req.userId
+    });
+
+    if (!version) {
+      return res.status(404).json({
+        success: false,
+        message: 'Version not found'
+      });
+    }
+
+    const plugin = await Plugin.findOne({
+      _id: req.params.id,
+      userId: req.userId
+    });
+
+    if (!plugin) {
+      return res.status(404).json({
+        success: false,
+        message: 'Plugin not found'
+      });
+    }
+
+    Object.assign(plugin, version.snapshot);
+    plugin.version += 1;
+    await plugin.save();
+
+    await PluginVersion.create({
+      pluginId: plugin._id,
+      version: plugin.version,
+      snapshot: plugin.toObject(),
+      changeDescription: `Reverted to version ${req.params.version}`,
+      createdBy: req.userId
+    });
+
+    res.json({
+      success: true,
+      message: 'Plugin reverted successfully',
+      data: { plugin }
+    });
+  } catch (error) {
+    console.error('Revert plugin error:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Failed to revert plugin'
+    });
+  }
+});
+
+router.delete('/plugins/:id', protect, async (req, res) => {
+  try {
+    const plugin = await Plugin.findOneAndDelete({
+      _id: req.params.id,
+      userId: req.userId
+    });
+
+    if (!plugin) {
+      return res.status(404).json({
+        success: false,
+        message: 'Plugin not found'
+      });
+    }
+
+    await PluginVersion.deleteMany({ pluginId: req.params.id });
+
+    res.json({
+      success: true,
+      message: 'Plugin deleted successfully'
+    });
+  } catch (error) {
+    console.error('Delete plugin error:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Failed to delete plugin'
+    });
+  }
+});
+
+router.get('/history', protect, async (req, res) => {
+  try {
+    const { sessionId = 'default', limit = 50 } = req.query;
+
+    const history = await PromptHistory.find({
+      userId: req.userId,
+      sessionId
+    })
+      .sort({ createdAt: -1 })
+      .limit(parseInt(limit));
+
+    res.json({
+      success: true,
+      data: { history }
+    });
+  } catch (error) {
+    console.error('Get history error:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Failed to fetch history'
+    });
+  }
+});
+
+export default router;
