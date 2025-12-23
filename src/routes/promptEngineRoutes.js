@@ -29,14 +29,12 @@ async function classifyIntentWithOpenAI(prompt) {
 Return ONLY valid JSON in this exact format: 
 {
   "intent": "one_of_these",
-  "type": "one_of_these_or_null", 
   "wantsCode": true_or_false
 }
 
-intent options: ["create_interface","create_logic","create_chat","preview_plugin","publish_plugin","undo","rename_system","general_query"]
-type options: ["list","card","form","chat","transform",null]
+intent options: ["create_html","preview_plugin","publish_plugin","undo","rename_system","general_query"]
 
-Set "wantsCode": true ONLY if user explicitly asks for code, scripts, components, React, JS, functions, or similar.
+Set "wantsCode": true ONLY if user explicitly asks for code, scripts, components, React, JS, functions, HTML, CSS, or similar.
 
 User prompt: "${prompt}"`,
         },
@@ -52,92 +50,126 @@ User prompt: "${prompt}"`,
   }
 }
 
-async function generateCodeOnly(prompt) {
+// 🔥 UPDATED: Generate SINGLE HTML file with embedded JS/CSS + Bootstrap
+async function generateHTMLPage(prompt) {
   try {
     const response = await openai.chat.completions.create({
       model: 'gpt-4o-mini',
       messages: [
         {
           role: 'system',
-          content: `You are a code generator.
-Return ONLY valid code for a single file.
-No explanations, comments, markdown, backticks, or prose.
-Just the raw code.`,
-        },
-        {
-          role: 'user',
-          content: prompt,
+          content: `You are an expert web developer creating SINGLE HTML files with embedded CSS and JavaScript.
+
+CRITICAL REQUIREMENTS:
+1. Return ONLY complete, valid HTML code - NO markdown, backticks, explanations
+2. Include Bootstrap 5 CDN in <head> 
+3. Embed ALL CSS in <style> tags
+4. Embed ALL JavaScript in <script> tags at end of body
+5. Make it fully responsive and mobile-friendly
+6. Single file - everything inline, no external files
+7. Use semantic HTML5
+8. Perfect functionality matching the prompt
+
+Example structure:
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Generated Page</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>/* your css */</style>
+</head>
+<body>
+  <div class="container">/* your content */</div>
+  <script>/* your js */</script>
+</body>
+</html>
+
+User request: "${prompt}"`,
         },
       ],
     });
 
     return response.choices[0].message.content.trim();
   } catch (error) {
-    console.error('OpenAI code generation failed:', error);
-    return '// Code generation failed - please try again';
+    console.error('OpenAI HTML generation failed:', error);
+    return `<!DOCTYPE html>
+<html>
+<head>
+  <title>Generated Page</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+  <div class="container mt-5">
+    <div class="alert alert-info">
+      <h4>Page Generated</h4>
+      <p>Based on your prompt: "${prompt.replace(/"/g, '&quot;')}"</p>
+    </div>
+  </div>
+</body>
+</html>`;
   }
 }
 
 const interpretPrompt = (prompt) => {
   const lowerPrompt = prompt.toLowerCase();
 
-  if (lowerPrompt.includes('create') || lowerPrompt.includes('build') || lowerPrompt.includes('make')) {
-    if (lowerPrompt.includes('list') || lowerPrompt.includes('table')) {
-      return { intent: 'create_interface', type: 'list', wantsCode: false };
-    }
-    if (lowerPrompt.includes('card') || lowerPrompt.includes('grid')) {
-      return { intent: 'create_interface', type: 'card', wantsCode: false };
-    }
-    if (lowerPrompt.includes('form') || lowerPrompt.includes('input')) {
-      return { intent: 'create_interface', type: 'form', wantsCode: false };
-    }
-    if (lowerPrompt.includes('chat') || lowerPrompt.includes('conversation')) {
-      return { intent: 'create_chat', type: 'chat', wantsCode: false };
-    }
-    if (lowerPrompt.includes('transform') || lowerPrompt.includes('process')) {
-      return { intent: 'create_logic', type: 'transform', wantsCode: false };
-    }
-    return { intent: 'create_interface', type: 'card', wantsCode: false };
+  if (lowerPrompt.includes('create') || lowerPrompt.includes('build') || lowerPrompt.includes('make') || 
+      lowerPrompt.includes('html') || lowerPrompt.includes('page') || lowerPrompt.includes('website')) {
+    return { intent: 'create_html', wantsCode: true };
   }
 
   if (lowerPrompt.includes('preview') || lowerPrompt.includes('show')) {
-    return { intent: 'preview_plugin', type: null, wantsCode: false };
+    return { intent: 'preview_plugin', wantsCode: false };
   }
 
   if (lowerPrompt.includes('publish') || lowerPrompt.includes('activate')) {
-    return { intent: 'publish_plugin', type: null, wantsCode: false };
+    return { intent: 'publish_plugin', wantsCode: false };
   }
 
   if (lowerPrompt.includes('undo') || lowerPrompt.includes('revert') || lowerPrompt.includes('rollback')) {
-    return { intent: 'undo', type: null, wantsCode: false };
+    return { intent: 'undo', wantsCode: false };
   }
 
   if (lowerPrompt.includes('change name') || lowerPrompt.includes('rename')) {
-    return { intent: 'rename_system', type: null, wantsCode: false };
+    return { intent: 'rename_system', wantsCode: false };
   }
 
-  return { intent: 'general_query', type: null, wantsCode: false };
+  return { intent: 'general_query', wantsCode: false };
 };
 
-// -------------------- Plugin helpers --------------------
+// -------------------- SESSION-BASED HISTORY --------------------
+async function getOrCreateSessionHistory(userId, sessionId, newMessage) {
+  let history = await PromptHistory.findOne({
+    userId,
+    sessionId
+  });
 
-const generatePluginFromIntent = (intent, type, prompt) => {
+  if (!history) {
+    history = await PromptHistory.create({
+      userId,
+      sessionId,
+      messages: [newMessage],
+      createdAt: new Date()
+    });
+  } else {
+    history.messages.push(newMessage);
+    await history.save();
+  }
+
+  return history;
+}
+
+// 🔥 SIMPLIFIED: Single HTML plugin generator
+const generateHTMLPluginFromPrompt = (prompt) => {
   const timestamp = Date.now();
-  const pluginName = `${type || 'plugin'}_${timestamp}`;
-
-  const uiLayouts = {
-    list: { type: 'list', config: { itemLayout: 'vertical', showHeader: true, pagination: true } },
-    card: { type: 'card', config: { columns: 3, gap: 16, responsive: true } },
-    form: { type: 'form', config: { layout: 'vertical', validation: true, submitButton: true } },
-    chat: { type: 'chat', config: { showTimestamp: true, showAvatar: true, enableInput: true } },
-  };
+  const pluginName = `html_page_${timestamp}`;
 
   return {
     name: pluginName,
-    description: `Generated from: ${prompt}`,
-    type: intent === 'create_logic' ? 'logic' : intent === 'create_chat' ? 'chat' : 'interface',
+    description: `Single HTML page generated from: ${prompt}`,
+    type: 'html',
     ui: {
-      layout: uiLayouts[type] || uiLayouts.card,
+      layout: { type: 'html', config: {} },
       components: [],
     },
     logic: {
@@ -148,73 +180,23 @@ const generatePluginFromIntent = (intent, type, prompt) => {
     settings: {},
     metadata: {
       prompt,
-      intent,
-      tags: [],
+      intent: 'create_html',
+      tags: ['html', 'bootstrap'],
     },
   };
 };
 
-// 1. NEW: AI File Extension Detector
-async function detectFileExtension(prompt) {
-  try {
-    const response = await openai.chat.completions.create({
-      model: 'gpt-4o-mini',
-      messages: [{
-        role: 'system',
-        content: `Return ONLY file extension (with dot):
-
-"Python" → ".py" | "React" → ".jsx" | "HTML" → ".html" | "CSS" → ".css" | "JS" → ".js"
-Prompt: "${prompt}"
-
-ONLY extension:`
-      }],
-      max_tokens: 5,
-    });
-    return response.choices[0].message.content.trim() || '.js';
-  } catch (error) {
-    return '.js';
-  }
-}
-
-// 2. UPDATED: Smart ZIP Builder
-async function buildPluginZip({ pluginName, code, prompt }) {
+// 🔥 UPDATED: Build ZIP with single HTML file
+async function buildHTMLZip({ pluginName, htmlCode, prompt }) {
   const zip = new JSZip();
-  const extension = await detectFileExtension(prompt);  // 🔥 AI detects
-
-  zip.file(`plugin/index${extension}`, code);
-  zip.file('plugin/plugin.json', JSON.stringify({
-    name: pluginName,
-    version: '1.0.0',
-    main: `index${extension}`,
-    language: extension.replace('.', ''),
-  }, null, 2));
+  
+  // Generate clean filename from prompt
+  const cleanName = pluginName.replace(/[^a-zA-Z0-9]/g, '_').toLowerCase();
+  
+  zip.file(`${cleanName}.html`, htmlCode);
+  zip.file('README.txt', `Generated HTML page from prompt: "${prompt}"\n\nOpen ${cleanName}.html in any browser to view.`);
 
   return await zip.generateAsync({ type: 'base64' });
-}
-
-
-// -------------------- SESSION-BASED HISTORY --------------------
-async function getOrCreateSessionHistory(userId, sessionId, newMessage) {
-  let history = await PromptHistory.findOne({
-    userId,
-    sessionId
-  });
-
-  if (!history) {
-    // Create new session
-    history = await PromptHistory.create({
-      userId,
-      sessionId,
-      messages: [newMessage],
-      createdAt: new Date()
-    });
-  } else {
-    // Append to existing session
-    history.messages.push(newMessage);
-    await history.save();
-  }
-
-  return history;
 }
 
 // -------------------- Routes --------------------
@@ -231,35 +213,37 @@ router.post('/execute', protect, async (req, res) => {
       });
     }
 
-    const { intent, type, wantsCode } = await classifyIntentWithOpenAI(prompt);
+    const { intent, wantsCode } = await classifyIntentWithOpenAI(prompt);
 
     let responseMessage = 'I understand your request.';
     let pluginData = null;
     let zipBase64 = null;
+    let htmlPreview = null;
 
-    if (intent === 'create_interface' || intent === 'create_logic' || intent === 'create_chat') {
-      const pluginConfig = generatePluginFromIntent(intent, type, prompt);
+    // 🔥 SIMPLIFIED: Only create HTML pages
+    if (intent === 'create_html' && wantsCode) {
+      const pluginConfig = generateHTMLPluginFromPrompt(prompt);
+      
+      // Generate HTML code
+      const generatedHTML = await generateHTMLPage(prompt);
+      htmlPreview = generatedHTML.substring(0, 1000) + '...'; // Preview snippet
+      
+      // Create ZIP download
+      zipBase64 = await buildHTMLZip({
+        pluginName: pluginConfig.name,
+        htmlCode: generatedHTML,
+        prompt: prompt
+      });
 
-      let generatedCode = null;
-      if (wantsCode) {
-        generatedCode = await generateCodeOnly(prompt);
-        zipBase64 = await buildPluginZip({
-          pluginName: pluginConfig.name,
-          code: generatedCode,
-          prompt: prompt  // 🔥 Pass prompt for AI detection
-        });
-
-      }
-
-      // 🔥 RAW MONGODB INSERT - BYPASSES VALIDATION
+      // RAW MONGODB INSERT - BYPASSES VALIDATION
       const rawPluginData = {
         name: pluginConfig.name,
         description: pluginConfig.description,
         type: pluginConfig.type,
         ui: {
           layout: {
-            type: pluginConfig.ui.layout.type || 'card',
-            config: pluginConfig.ui.layout.config || {}
+            type: 'html',
+            config: {}
           },
           components: []
         },
@@ -272,12 +256,13 @@ router.post('/execute', protect, async (req, res) => {
         metadata: {
           prompt: pluginConfig.metadata.prompt,
           intent: pluginConfig.metadata.intent,
-          tags: []
+          tags: pluginConfig.metadata.tags
         },
         userId: new mongoose.Types.ObjectId(req.userId),
         status: 'draft',
         version: 1,
-        code: generatedCode || null,
+        code: generatedHTML, // Store full HTML code
+        htmlPreview: htmlPreview,
         createdAt: new Date(),
         updatedAt: new Date()
       };
@@ -289,14 +274,12 @@ router.post('/execute', protect, async (req, res) => {
         pluginId: pluginDoc._id,
         version: 1,
         snapshot: pluginDoc.toObject(),
-        changeDescription: 'Initial creation',
+        changeDescription: 'HTML page created',
         createdBy: req.userId,
       });
 
       pluginData = pluginDoc;
-      responseMessage = wantsCode
-        ? `✅ Code generated! Download ${pluginConfig.name}.zip below.`
-        : `✅ Plugin "${pluginConfig.name}" created!`;
+      responseMessage = `✅ HTML page "${pluginConfig.name}" created! Download the ZIP below or preview the code.`;
     } else if (intent === 'preview_plugin') {
       responseMessage = 'To preview a plugin, please select it from the plugins panel on the right.';
     } else if (intent === 'publish_plugin') {
@@ -306,10 +289,10 @@ router.post('/execute', protect, async (req, res) => {
     } else if (intent === 'rename_system') {
       responseMessage = 'System renaming is available. What would you like to rename VPREME to?';
     } else {
-      responseMessage = 'I can create interfaces, logic plugins, chat components, or generate downloadable code. Try: "Create a product list" or "Generate React component code"';
+      responseMessage = 'Try: "Create a calculator", "Build a todo list", "Make a dashboard", "Create a login form" - I\'ll generate complete HTML pages with Bootstrap!';
     }
 
-    // ✅ SESSION-BASED HISTORY - Append to existing OR create new
+    // SESSION-BASED HISTORY
     const userMessage = {
       role: 'user',
       content: prompt,
@@ -338,11 +321,12 @@ router.post('/execute', protect, async (req, res) => {
         type: pluginData.type,
         status: pluginData.status,
         version: pluginData.version,
+        htmlPreview: pluginData.htmlPreview,
         createdAt: pluginData.createdAt,
         updatedAt: pluginData.updatedAt,
       } : null,
       download: zipBase64 ? {
-        filename: `${pluginData?.name || 'plugin'}.zip`,
+        filename: `${pluginData?.name || 'page'}.zip`,
         base64: zipBase64,
         mimeType: 'application/zip',
       } : null,
@@ -367,7 +351,7 @@ router.get('/history', protect, async (req, res) => {
 
     const history = await PromptHistory.find(query)
       .sort({ createdAt: -1 })
-      .limit(parseInt(limit.toString(), 10));  // ✅ FIXED: limit.toString()
+      .limit(parseInt(limit.toString(), 10));
 
     res.json({
       success: true,
@@ -615,10 +599,9 @@ router.delete('/plugins/:id', protect, async (req, res) => {
   }
 });
 
-// ✅ NEW: Plugin ZIP Download Route
+// 🔥 UPDATED: HTML Download - Single file download
 router.get('/plugins/:id/download', protect, async (req, res) => {
   try {
-    // Find plugin (convert req.userId to ObjectId)
     const plugin = await Plugin.findOne({
       _id: req.params.id,
       userId: new mongoose.Types.ObjectId(req.userId)
@@ -631,37 +614,22 @@ router.get('/plugins/:id/download', protect, async (req, res) => {
       });
     }
 
-    // If plugin has code, create ZIP
-    if (plugin.code) {
-      const zip = new JSZip();
-      const extension = plugin.code.includes('def ') || plugin.code.includes('import ') ? '.py' :
-        plugin.code.includes('function') || plugin.code.includes('const ') ? '.js' :
-          plugin.code.includes('<div') ? '.html' : '.js';
-
-      zip.file(`plugin/${plugin.name}/index${extension}`, plugin.code);
-      zip.file(`plugin/${plugin.name}/plugin.json`, JSON.stringify({
-        name: plugin.name,
-        version: `v${plugin.version}`,
-        main: `index${extension}`,
-        type: plugin.type
-      }, null, 2));
-
-      const zipBuffer = await zip.generateAsync({ type: 'nodebuffer' });
-
-      res.set({
-        'Content-Type': 'application/zip',
-        'Content-Disposition': `attachment; filename="${plugin.name}.zip"`,
-        'Content-Length': zipBuffer.length
+    if (!plugin.code) {
+      return res.status(400).json({
+        success: false,
+        message: 'No HTML code available for download'
       });
-
-      return res.send(zipBuffer);
     }
 
-    // No code? Return JSON error
-    return res.status(400).json({
-      success: false,
-      message: 'No code available for download'
+    // Clean filename
+    const cleanName = plugin.name.replace(/[^a-zA-Z0-9]/g, '_').toLowerCase();
+    
+    res.set({
+      'Content-Type': 'text/html',
+      'Content-Disposition': `attachment; filename="${cleanName}.html"`,
     });
+
+    return res.send(plugin.code);
 
   } catch (error) {
     console.error('Plugin download error:', error);
@@ -671,6 +639,5 @@ router.get('/plugins/:id/download', protect, async (req, res) => {
     });
   }
 });
-
 
 export default router;
